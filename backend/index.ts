@@ -3,7 +3,7 @@ import express from "express";
 import cors from "cors";
 import path from "path";
 import { createClient } from "@supabase/supabase-js";
-import { mockAlerts } from "../src/data/alerts.ts";
+import { mockAlerts } from "../frontend/src/data/alerts.ts";
 
 const app = express();
 app.use(cors());
@@ -137,7 +137,7 @@ app.patch("/api/alerts/:id/verify", async (req, res) => {
 });
 
 if (process.env.NODE_ENV === "production") {
-  const distPath = path.join(process.cwd(), "dist");
+  const distPath = path.join(process.cwd(), "frontend", "dist");
   app.use(express.static(distPath));
   app.get("*", (req, res) => res.sendFile(path.join(distPath, "index.html")));
 }
